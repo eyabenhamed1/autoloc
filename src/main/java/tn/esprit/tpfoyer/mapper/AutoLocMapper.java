@@ -1,10 +1,8 @@
 package tn.esprit.tpfoyer.mapper;
 
 import org.springframework.stereotype.Component;
-import tn.esprit.tpfoyer.dto.EmployeDTO;
-import tn.esprit.tpfoyer.dto.VehiculeDTO;
-import tn.esprit.tpfoyer.entities.Employe;
-import tn.esprit.tpfoyer.entities.Vehicule;
+import tn.esprit.tpfoyer.dto.*;
+import tn.esprit.tpfoyer.entities.*;
 
 @Component
 public class AutoLocMapper {
@@ -22,7 +20,6 @@ public class AutoLocMapper {
         return dto;
     }
 
-    // L'agence et les équipements ne se créent pas ici : ils passent par les affectations
     public Vehicule toEntity(VehiculeDTO dto) {
         Vehicule v = new Vehicule();
         v.setImmatriculation(dto.getImmatriculation());
@@ -42,5 +39,20 @@ public class AutoLocMapper {
         dto.setRole(e.getRole());
         dto.setNomAgence(e.getAgence() != null ? e.getAgence().getNom() : null);
         return dto;
+    }
+
+    public AgenceDTO toDto(Agence a) {
+        return new AgenceDTO(a.getIdAgence(), a.getNom(), a.getVille(),
+                a.getAdresse(), a.getTelephone());
+    }
+
+    public ReservationDTO toDto(Reservation r) {
+        return new ReservationDTO(r.getIdReservation(), r.getDateDebut(),
+                r.getDateFin(), r.getStatut());
+    }
+
+    public MaintenanceDTO toDto(Maintenance m) {
+        return new MaintenanceDTO(m.getIdMaintenance(), m.getDateDebut(),
+                m.getDateFin(), m.getDescription());
     }
 }
