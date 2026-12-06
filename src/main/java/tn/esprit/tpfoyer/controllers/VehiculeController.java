@@ -2,7 +2,8 @@ package tn.esprit.tpfoyer.controllers;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpfoyer.entities.Vehicule;
+import tn.esprit.tpfoyer.dto.VehiculeDTO;
+import tn.esprit.tpfoyer.mapper.AutoLocMapper;
 import tn.esprit.tpfoyer.services.IVehiculeService;
 
 import java.util.List;
@@ -13,20 +14,21 @@ import java.util.List;
 public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
+    private final AutoLocMapper mapper;
 
     @PostMapping
-    public Vehicule ajouter(@RequestBody Vehicule vehicule) {
-        return vehiculeService.ajouter(vehicule);
+    public VehiculeDTO ajouter(@RequestBody VehiculeDTO dto) {
+        return mapper.toDto(vehiculeService.ajouter(mapper.toEntity(dto)));
     }
 
     @GetMapping
-    public List<Vehicule> lister() {
-        return vehiculeService.listerTous();
+    public List<VehiculeDTO> lister() {
+        return vehiculeService.listerTous().stream().map(mapper::toDto).toList();
     }
 
     @GetMapping("/{id}")
-    public Vehicule trouver(@PathVariable("id") Long id) {
-        return vehiculeService.trouverParId(id);
+    public VehiculeDTO trouver(@PathVariable("id") Long id) {
+        return mapper.toDto(vehiculeService.trouverParId(id));
     }
 
     @DeleteMapping("/{id}")
